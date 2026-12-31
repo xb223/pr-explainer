@@ -14,9 +14,13 @@ A single comment on each pull request with:
 
 The comment carries a hidden marker (`<!-- pr-explainer -->`) so subsequent pushes **update** the same comment instead of posting new ones.
 
-## Quick start
+## Installation & Setup
 
-Create `.github/workflows/pr-explainer.yml`:
+Follow these steps to add pr-explainer to your repository.
+
+### Step 1: Add the workflow file
+
+Create `.github/workflows/pr-explainer.yml` in your repository:
 
 ```yaml
 name: 'pr-explainer'
@@ -41,7 +45,44 @@ jobs:
           config-path: ${{ secrets.PREXPLAINER_CONFIG_PATH }}
 ```
 
-`uses: ./` points at the action in this repository; the bundled code lives in `dist/`.
+### Step 2: Add LLM API key (optional)
+
+pr-explainer works without an LLM key — it will post static-check results only. To get AI-powered summaries and learning notes:
+
+1. Get an API key from an OpenAI-compatible provider (OpenAI, OpenRouter, or a self-hosted endpoint).
+2. In your GitHub repo, go to **Settings → Secrets and variables → Actions → New repository secret**.
+3. Add `LLM_API_KEY` with your API key value.
+4. Optionally add `LLM_BASE_URL` (default: `https://api.openai.com/v1`) and `LLM_MODEL` (default: `gpt-4o-mini`).
+
+> **Forks:** GitHub Actions secrets are not available to forked PRs. pr-explainer detects this and falls back to static checks only, noting it in the comment.
+
+### Step 3: Add configuration (optional)
+
+Copy `.prexplainer.yml.example` to `.prexplainer.yml` at your repo root and edit it:
+
+```bash
+cp .prexplainer.yml.example .prexplainer.yml
+```
+
+Adjust `tone`, `language`, `learning_notes`, `skip_drafts`, `ignore_paths`, `risky_paths`, and `max_diff_tokens` as needed. Action inputs override these values.
+
+### Step 4: Test it
+
+1. Commit and push the workflow file and config.
+2. Open a pull request (or push to an existing branch).
+3. Within a minute, pr-explainer posts a comment on the PR.
+4. Push more commits to the same branch — the comment is **updated** in place, not duplicated.
+
+### Step 5: Verify the output
+
+Check that the comment includes:
+
+- **Summary** — plain-language explanation of what changed
+- **Risk flags** — any migrations, dependency, CI, auth, or secret changes
+- **Test gaps** — source files changed without matching test updates
+- **Review checklist** — concrete items for the reviewer
+- **Learning notes** — beginner-friendly explanations (if enabled)
+
 
 ## Inputs
 
