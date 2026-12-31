@@ -1,0 +1,15 @@
+# Optional configuration for pr-explainer. Place at .prexplainer.yml in the
+# repository root. Action inputs override these values.
+tone: beginner            # beginner | expert
+language: en              # en | th | any language name
+learning_notes: true      # include short explanations for students/juniors
+skip_drafts: true         # skip pull requests in draft mode
+ignore_paths:             # files excluded from LLM analysis (and static checks)
+  - "**/*.lock"
+  - "dist/**"
+  - "build/**"
+  - "*.min.js"
+risky_paths:              # additional paths treated as risky
+  - "src/payments/**"
+max_diff_tokens: 12000    # LLM token budget per diff chunk
+rubric: null              # optional path to a grading rubric (student mode)

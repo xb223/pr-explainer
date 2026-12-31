@@ -1,0 +1,8 @@
+# Example grading rubric for student mode.
+# Set `rubric: "rubric.yml"` in .prexplainer.yml to enable rubric feedback.
+
+- item: Code follows project style and naming conventions
+- item: All changed functions have matching test coverage
+- item: No hardcoded credentials or secrets
+- item: Database migrations are backward compatible
+- item: Documentation updated for user-facing changes

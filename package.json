@@ -1,0 +1,32 @@
+{
+  "name": "pr-explainer",
+  "version": "1.0.0",
+  "description": "GitHub Action that posts a plain-language review brief on every pull request.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ncc build src/main.ts --out dist --minify",
+    "test": "vitest run",
+    "lint": "eslint src __tests__ *.mjs",
+    "format": "prettier --write \"src/**/*.ts\" \"__tests__/**/*.ts\" \"*.{json,yml,md,mjs}\""
+  },
+  "dependencies": {
+    "@actions/core": "*",
+    "@actions/github": "*",
+    "@eslint/js": "^10.0.1",
+    "js-yaml": "*",
+    "vite": "^8.4.6",
+    "zod": "*"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "*",
+    "@types/node": "*",
+    "@vercel/ncc": "*",
+    "eslint": "*",
+    "eslint-config-prettier": "*",
+    "prettier": "*",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "*",
+    "vitest": "*"
+  }
+}

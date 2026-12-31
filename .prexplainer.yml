@@ -1,0 +1,18 @@
+# Configuration for pr-explainer. Edit these values as needed.
+# Action inputs (github-token, llm-api-key, llm-base-url, model, config-path)
+# override the values in this file.
+
+tone: beginner            # beginner | expert
+language: en              # en | th | any language name
+learning_notes: true      # include short explanations for students/juniors
+skip_drafts: true         # skip pull requests in draft mode
+ignore_paths:             # excluded from LLM analysis and static checks
+  - "**/*.lock"
+  - "dist/**"
+  - "build/**"
+  - "*.min.js"
+  - "*.min.css"
+risky_paths:              # additional paths treated as risky
+  - "src/payments/**"
+max_diff_tokens: 12000    # LLM token budget per diff chunk
+rubric: null              # optional path to a grading rubric (student mode)

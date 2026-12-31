@@ -1,0 +1,30 @@
+name: 'pr-explainer'
+description: 'Posts a plain-language review brief on every pull request.'
+author: 'pr-explainer'
+inputs:
+  github-token:
+    description: 'GitHub token (typically ${{ secrets.GITHUB_TOKEN }})'
+    required: true
+  llm-api-key:
+    description: 'LLM API key for an OpenAI-compatible endpoint'
+    required: false
+    default: ''
+  llm-base-url:
+    description: 'Base URL of the LLM API (OpenAI-compatible /chat/completions)'
+    required: false
+    default: 'https://api.openai.com/v1'
+  model:
+    description: 'LLM model name'
+    required: false
+    default: 'gpt-4o-mini'
+  config-path:
+    description: 'Path to the optional .prexplainer.yml config file'
+    required: false
+    default: ''
+outputs: {}
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+branding:
+  icon: 'message-circle'
+  color: 'blue'
